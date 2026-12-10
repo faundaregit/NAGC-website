@@ -53,5 +53,15 @@
       "destination": "/#support",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/leadership-media/:asset*",
+      "destination": "https://yueliuacademy.com/assets/nagc/:asset*"
+    },
+    {
+      "source": "/leadership-static/:asset*",
+      "destination": "https://yueliuacademy.com/assets/:asset*"
+    }
   ]
 }
