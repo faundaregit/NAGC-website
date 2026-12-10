@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://nagc-website.vercel.app/sitemap.xml
+Sitemap: https://www.nationalaquatic.org/sitemap.xml
