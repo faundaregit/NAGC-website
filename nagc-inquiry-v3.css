@@ -1,0 +1,48 @@
+/* Keep the Leadership palette while clarifying the single-page inquiry flow. */
+
+.nagc-impact .impact-topic { font: 700 13px/1.25 var(--sans); text-transform: uppercase; letter-spacing: .12em; }
+.nagc-impact .impact-card p a { text-decoration: underline; text-underline-offset: .2em; }
+.nagc-project-contact { padding: clamp(48px,8vw,104px) 0; background: #12343d; color: #edf4f1; }
+.nagc-contact-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(24px,7vw,90px); }
+.nagc-project-contact .eyebrow { color: #c0dfd6; margin: 0 0 12px; }
+.nagc-project-contact h2 { margin: 0 0 16px; }
+.nagc-project-contact p { color: #d2e6de; max-width: 53ch; }
+.nagc-contact-card { border: 1px solid #d1e8df4d; border-radius: 16px; background: #183f46; padding: clamp(20px,4vw,36px); min-width: 0; }
+.nagc-contact-card h3 { margin: 0 0 8px; }
+.nagc-contact-card .nagc-donate { margin: 14px 0 6px; min-height: 44px; }
+.nagc-contact-card .nagc-contact-email { font-size: .9rem; margin: 6px 0 0; overflow-wrap: anywhere; }
+.nagc-project-contact a:focus-visible { outline: 2px solid #d6f6ea; outline-offset: 5px; }
+@media (max-width:760px) {
+ .leadership-hero .nagc-hero-identity { display: none; }
+ .leadership-hero .nagc-donate-action { gap: 8px 15px; }
+ .nagc-contact-grid { grid-template-columns: 1fr; }
+}
+
+/* Apply one mask and one opacity to the poster and the footage together. */
+.leadership-hero::before { display: none; }
+.leadership-hero .nagc-hero-media {
+  position: absolute; z-index: -1; inset: 0 0 0 37%; overflow: hidden;
+  pointer-events: none; opacity: .8;
+  background: url('/assets/nagc-hero-loop-poster-v2.webp') center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 50%);
+}
+.leadership-hero .nagc-hero-media .nagc-hero-video {
+  z-index: 0; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  mask-image: none; opacity: 0; transition: opacity 1s ease-out;
+}
+.leadership-hero .nagc-hero-media .nagc-hero-video.is-playing { opacity: 1; }
+@media (max-width: 760px) {
+  .leadership-hero {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent 100%);
+  }
+  .leadership-hero .nagc-hero-media {
+    inset: auto 0 0; height: 270px; background-position: center 55%;
+    mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 80%, transparent);
+  }
+  .leadership-hero .nagc-hero-media .nagc-hero-video { object-position: center 55%; }
+  .editorial[data-page="leadership"] .leadership-story { padding-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leadership-hero .nagc-hero-video { transition: none; }
+}
