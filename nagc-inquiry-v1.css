@@ -1,6 +1,5 @@
 /* Keep the Leadership palette while clarifying the single-page inquiry flow. */
 .leadership-hero::before { background-image: url('/assets/nagc-hero-still-v1.webp'); }
-.leadership-hero .nagc-motion { min-height: 36px; }
 .nagc-impact .impact-topic { font: 700 13px/1.25 var(--sans); text-transform: uppercase; letter-spacing: .12em; }
 .nagc-impact .impact-card p a { text-decoration: underline; text-underline-offset: .2em; }
 .nagc-project-contact { padding: clamp(48px,8vw,104px) 0; background: #12343d; color: #edf4f1; }
