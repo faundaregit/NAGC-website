@@ -1,21 +1,21 @@
 /* Standalone NAGC identity, retaining the Leadership visual system. */
 .editorial[data-page="leadership"] .site-header .header-inner {
   width: min(1320px, 91%); min-height: 92px; gap: clamp(10px, 2vw, 28px);
-  border-bottom: 1px solid #d1e8df2e;
+  border-bottom: 0;
 }
 .editorial[data-page="leadership"] .site-header .nagc-standalone-brand {
   display: inline-flex; gap: 12px; align-items: center; min-width: 0;
-  font: 600 14px/1.26 var(--sans); letter-spacing: .015em; color: #eff5ed;
+  font: 650 17px/1.18 var(--sans); letter-spacing: .015em; color: #eff5ed;
 }
 .nagc-brand-badge {
-  width: 58px; height: 58px; display: grid; place-items: center; flex: 0 0 auto;
+  width: 63px; height: 65px; display: grid; place-items: center; flex: 0 0 auto;
   background: transparent; border: 0; box-shadow: none;
 }
-.nagc-brand-badge img { display: block; width: auto; height: 44px; object-fit: contain;
+.nagc-brand-badge img { display: block; width: auto; height: 55px; object-fit: contain;
   filter: brightness(0) invert(92%) sepia(19%) saturate(338%) hue-rotate(92deg) brightness(96%) contrast(91%);
 }
 .editorial[data-page="leadership"] .site-header .nagc-brand-name {
-  font: inherit; color: inherit; white-space: nowrap; margin: 0; text-transform: none;
+  display: block; font: inherit; color: inherit; white-space: normal; margin: 0; text-transform: none;
 }
 .editorial[data-page="leadership"] .site-header .desktop-nav { gap: clamp(10px, 1.8vw, 27px); }
 .editorial[data-page="leadership"] .site-header :is(a, summary):focus-visible,
@@ -42,9 +42,14 @@
 }
 @media(max-width: 760px) {
   .editorial[data-page="leadership"] .site-header .header-inner { min-height: 78px; width: 92%; }
-  .editorial[data-page="leadership"] .site-header .nagc-standalone-brand { font-size: 13px; gap: 9px; }
-  .nagc-brand-badge { width: 49px; height: 49px; }
-  .nagc-brand-badge img { height: 36px; }
+  .editorial[data-page="leadership"] .site-header .nagc-standalone-brand { font-size: clamp(14px, 4vw, 16px); gap: 8px; flex: 0 1 auto; }
+  .nagc-brand-badge { width: 42px; height: 54px; }
+  .nagc-brand-badge img { height: 46px; }
   .editorial[data-page="leadership"] .leadership-story { gap: 16px; }
   .editorial[data-page="leadership"] .leadership-story header h2 { max-width: none; }
+}
+
+@media (max-width: 360px) {
+ .editorial[data-page="leadership"] .site-header .header-inner { gap: 8px; }
+ .editorial[data-page="leadership"] .site-header .mobile-menu summary { padding-inline: 9px; }
 }
