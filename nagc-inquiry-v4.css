@@ -174,14 +174,14 @@
 @media (max-width: 760px) {
   .editorial[data-page="leadership"] .leadership-hero {
     --hero-sweep: clamp(25px, 7.4vw, 43px);
-    padding-top: clamp(257.4px, 70.2vw, 312px);
-    padding-bottom: calc(159px - clamp(59.4px, 16.2vw, 72px));
+    padding-top: clamp(296.01px, 80.73vw, 358.8px);
+    padding-bottom: calc(159px - clamp(98.01px, 26.73vw, 118.8px));
   }
   .leadership-hero .nagc-hero-media::after {
     background: linear-gradient(to bottom,
       rgb(5 25 33 / 80%) 0, rgb(5 28 36 / 62%) 76px,
-      rgb(5 28 36 / 33%) 135px, rgb(5 28 36 / 44%) 188px,
-      rgb(5 28 36 / 82%) 256px, rgb(5 28 36 / 86%) 76%,
+      rgb(5 28 36 / 33%) 135px, rgb(5 28 36 / 44%) 218px,
+      rgb(5 28 36 / 82%) 294px, rgb(5 28 36 / 86%) 78%,
       rgb(5 28 36 / 54%) 87%, rgb(5 28 36 / 20%) 100%);
   }
 }
