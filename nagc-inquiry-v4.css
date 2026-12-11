@@ -214,3 +214,14 @@
     grid-row: auto;
   }
 }
+
+/* One even tint for legibility; the crisp section curve is the only mask. */
+.leadership-hero .nagc-hero-media {
+  inset: 0;
+  height: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.leadership-hero .nagc-hero-media::after {
+  background: rgb(5 25 33 / 54%);
+}
