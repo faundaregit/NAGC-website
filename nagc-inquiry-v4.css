@@ -137,3 +137,24 @@
   .services-light-preview .nagc-service h3,
   .services-light-preview .nagc-service p { padding-inline: 16px; }
 }
+/* Give the moving image its own space before the headline on phones. */
+@media (max-width: 760px) {
+  .editorial[data-page="leadership"] .leadership-hero {
+    padding-top: clamp(158px, 44vw, 204px);
+    padding-bottom: 192px;
+  }
+  .leadership-hero .nagc-hero-media {
+    inset: 0 0 auto;
+    height: 88%;
+    background-position: 61% center;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, rgb(0 0 0 / 72%) 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, rgb(0 0 0 / 72%) 88%, transparent 100%);
+  }
+  .leadership-hero .nagc-hero-media .nagc-hero-video { object-position: 61% center; }
+  .leadership-hero .nagc-hero-media::after {
+    background: linear-gradient(to bottom,
+      rgb(5 25 33 / 80%) 0, rgb(5 28 36 / 62%) 76px,
+      rgb(5 28 36 / 39%) 112px, rgb(5 28 36 / 78%) 174px,
+      rgb(5 28 36 / 85%) 64%, rgb(5 28 36 / 50%) 86%, rgb(5 28 36 / 18%) 100%);
+  }
+}
