@@ -81,3 +81,43 @@
   }
   .leadership-hero .nagc-donate-action { margin-top: 17px; gap: 6px 14px; align-items: center; }
 }
+
+/* One edge-to-edge scene, visible through the existing transparent header. */
+.editorial[data-page="leadership"] .leadership-hero {
+  --nagc-feather: linear-gradient(to bottom,
+    #000 calc(100% - 124px), rgb(0 0 0 / 94%) calc(100% - 104px),
+    rgb(0 0 0 / 76%) calc(100% - 80px), rgb(0 0 0 / 46%) calc(100% - 54px),
+    rgb(0 0 0 / 17%) calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: var(--nagc-feather);
+  mask-image: var(--nagc-feather);
+}
+.leadership-hero .nagc-hero-media {
+  inset: 0;
+  height: auto;
+  opacity: 1;
+  background-position: 61% center;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.leadership-hero .nagc-hero-media .nagc-hero-video { object-position: 61% center; }
+.leadership-hero .nagc-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(5 24 31 / 68%), transparent 138px),
+    linear-gradient(90deg, rgb(5 31 38 / 95%), rgb(5 31 38 / 86%) 32%, rgb(5 31 38 / 68%) 61%, rgb(5 31 38 / 16%));
+}
+.leadership-hero h1,
+.leadership-hero .leadership-lead,
+.leadership-hero .nagc-hero-secondary { text-shadow: 0 1px 14px #061e26a6; }
+@media (max-width: 760px) {
+  .editorial[data-page="leadership"] .leadership-hero { padding-top: clamp(112px, 29vw, 140px); }
+  .leadership-hero .nagc-hero-media { background-position: 62% center; }
+  .leadership-hero .nagc-hero-media .nagc-hero-video { object-position: 62% center; }
+  .leadership-hero .nagc-hero-media::after {
+    background: linear-gradient(to bottom,
+      rgb(5 25 33 / 82%) 0, rgb(5 28 36 / 83%) 56%,
+      rgb(5 28 36 / 59%) 72%, rgb(5 28 36 / 14%) 91%, rgb(5 28 36 / 10%));
+  }
+}
