@@ -2,7 +2,7 @@
 (() => {
   const photo = document.querySelector('img.impact-earth');
   if (!photo) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = window.nagcMotion || matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = document.createElement('canvas');
   canvas.className = 'earth-sphere';
   canvas.setAttribute('aria-hidden', 'true');

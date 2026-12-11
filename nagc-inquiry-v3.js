@@ -1,3 +1,29 @@
+/* A single preference controls decorative motion on this page. */
+window.nagcMotion = (() => {
+  const system = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'nagc-motion';
+  let preference = null;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  if (preference !== 'paused' && preference !== 'playing') preference = null;
+  const target = new EventTarget();
+  const button = document.querySelector('.nagc-motion-toggle');
+  const paused = () => preference === null ? system.matches : preference === 'paused';
+  function publish() {
+    if (button) button.setAttribute('aria-pressed', String(paused()));
+    target.dispatchEvent(new Event('change'));
+  }
+  system.addEventListener('change', publish);
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      preference = paused() ? 'playing' : 'paused';
+      try { localStorage.setItem(key, preference); } catch (_) {}
+      publish();
+    });
+  }
+  publish();
+  return { get matches() { return paused(); }, addEventListener: target.addEventListener.bind(target) };
+})();
 // Preserve bookmarks to projects formerly hosted on Research.
 if (document.body.dataset.page === 'research' && /^#(?:grant-record-\d+|preservation-funding|open-hardware-funding|open-source-community-funding|pending-proposal|grants)$/.test(location.hash)) {
   location.replace('/projects' + (location.hash === '#grants' ? '' : location.hash));
@@ -89,7 +115,7 @@ if (document.body.dataset.page === 'research' && /^#(?:grant-record-\d+|preserva
 (() => {
   const video = document.querySelector('.nagc-hero-video');
   if (!video) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = window.nagcMotion || matchMedia('(prefers-reduced-motion: reduce)');
   let visible = !('IntersectionObserver' in window);
   const update = () => {
     if (reduced.matches || document.hidden || !visible) {
