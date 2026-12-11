@@ -226,3 +226,36 @@
   background: rgb(5 25 33 / 54%);
 }
 
+
+
+/* Project inquiries and site footer */
+.nagc-contact-grid { align-items: start; }
+.nagc-contact-intro { padding-top: clamp(0px,2vw,24px); }
+.nagc-contact-intro .nagc-contact-direct { margin-top: 26px; }
+.nagc-contact-direct a { color: #e4f5ee; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.nagc-project-form { display: grid; gap: 16px; }
+.nagc-project-form h3 { margin: 0 0 4px; }
+.nagc-form-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.nagc-project-form label { display: block; min-width: 0; color: #eff8f4; font: 600 .92rem/1.45 var(--sans); }
+.nagc-project-form label span { color: #b9d3c9; font-weight: 400; }
+.nagc-project-form :is(input:not([type="hidden"]),select,textarea) { display: block; box-sizing: border-box; width: 100%; min-width: 0; margin: 6px 0 0; min-height: 44px; padding: 10px 12px; border: 1px solid #759c96; border-radius: 8px; background: #102f38; color: #f1f8f5; font: 400 1rem/1.4 var(--sans); color-scheme: dark; }
+.nagc-project-form textarea { resize: vertical; min-height: 120px; }
+.nagc-project-form :is(input,select,textarea,button):focus-visible,.nagc-site-footer a:focus-visible { outline: 2px solid #d6f6ea; outline-offset: 3px; }
+.nagc-project-form .nagc-form-hint { margin: -8px 0 0; font-size: .85rem; line-height: 1.55; }
+.nagc-project-form button.nagc-donate { justify-self: start; margin: 2px 0 0; cursor: pointer; }
+.nagc-site-footer { background: #0b252e; color: #e5f2ed; padding: 48px 0 20px; font: 400 .94rem/1.55 var(--sans); }
+.nagc-footer-grid { display: grid; grid-template-columns: 1.45fr .75fr 1fr; gap: 28px; }
+.nagc-footer-grid > * { min-width: 0; }
+.nagc-footer-brand > a { display: inline-flex; align-items: center; gap: 12px; font-weight: 650; font-size: 1rem; line-height: 1.3; }
+.nagc-footer-brand img { object-fit: contain; width: 35px; height: 60px; }
+.nagc-footer-brand p { max-width: 32ch; color: #bdd5ce; }
+.nagc-site-footer h2 { margin: 0 0 9px; font: 700 .84rem/1.3 var(--sans); color: #b8d8cf; letter-spacing: .08em; text-transform: uppercase; }
+.nagc-site-footer ul { padding: 0; margin: 0; list-style: none; }
+.nagc-site-footer a { color: #eef7f3; text-decoration: none; overflow-wrap: anywhere; }
+.nagc-site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nagc-site-footer li a,.nagc-footer-bottom a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; }
+.nagc-footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 20px; border-top: 1px solid #60847d59; margin-top: 30px; padding-top: 12px; color: #bdd5ce; font-size: .84rem; }
+.nagc-footer-bottom p { margin: 0; }
+@media (max-width: 700px) { .nagc-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .nagc-footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .nagc-form-pair { grid-template-columns: 1fr; } }
+@media (max-width: 360px) { .nagc-footer-grid { grid-template-columns: 1fr; } }
