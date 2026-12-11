@@ -34,11 +34,22 @@
 .leadership-hero .nagc-hero-media .nagc-hero-video.is-playing { opacity: 1; }
 @media (max-width: 760px) {
   .leadership-hero {
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent 100%);
+    /* Fade the composited video, poster and teal backing together into About. */
+    --nagc-bottom-feather: linear-gradient(to bottom,
+      #000 calc(100% - 124px),
+      rgb(0 0 0 / 94%) calc(100% - 104px),
+      rgb(0 0 0 / 76%) calc(100% - 80px),
+      rgb(0 0 0 / 46%) calc(100% - 54px),
+      rgb(0 0 0 / 17%) calc(100% - 28px),
+      transparent 100%);
+    -webkit-mask-image: var(--nagc-bottom-feather);
+    mask-image: var(--nagc-bottom-feather);
   }
   .leadership-hero .nagc-hero-media {
     inset: auto 0 0; height: 270px; background-position: center 55%;
-    mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 80%, transparent);
+    /* Keep only the upper fade here; a second lower fade creates a dark band. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32%);
+    mask-image: linear-gradient(to bottom, transparent, #000 32%);
   }
   .leadership-hero .nagc-hero-media .nagc-hero-video { object-position: center 55%; }
   .editorial[data-page="leadership"] .leadership-story { padding-top: 32px; }
