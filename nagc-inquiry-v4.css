@@ -121,3 +121,19 @@
       rgb(5 28 36 / 59%) 72%, rgb(5 28 36 / 14%) 91%, rgb(5 28 36 / 10%));
   }
 }
+
+/* No outer glow around the photographed or animated globe. */
+.nagc-impact .impact-earth { filter: none; }
+
+/* On phones, let each service photo span its card. */
+@media (max-width: 760px) {
+  .services-light-preview .leadership-capabilities { width: min(94%, 680px); }
+  .services-light-preview .nagc-services-grid { grid-template-columns: minmax(0, 1fr); }
+  .services-light-preview .nagc-services-grid .nagc-service { padding: 0 0 20px; }
+  .services-light-preview .nagc-service .service-image {
+    width: 100%; height: auto; aspect-ratio: 4 / 3;
+    border-radius: 0; margin-bottom: 16px;
+  }
+  .services-light-preview .nagc-service h3,
+  .services-light-preview .nagc-service p { padding-inline: 16px; }
+}

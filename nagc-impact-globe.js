@@ -23,13 +23,8 @@
       vec2 p=point/0.965;
       float r2=dot(p,p);
       vec3 sun=normalize(vec3(-0.65,0.40,0.85));
-      // A thin atmosphere extends beyond the solid limb.
-      if(r2>=1.) {
-        float halo=exp(-(sqrt(r2)-1.)*180.)*0.22;
-        if(halo<0.005) discard;
-        gl_FragColor=vec4(0.24,0.52,0.83,halo);
-        return;
-      }
+      // Keep the silhouette clean: no atmosphere outside the globe.
+      if(r2>=1.) discard;
       vec3 n=vec3(p,sqrt(1.-r2));
       float u=fract(0.5+atan(n.x,n.z)/(2.*PI)-angle/(2.*PI));
       float v=0.5+asin(n.y)/PI;
@@ -47,8 +42,6 @@
       float water=texture2D(ocean,uv).r;
       float spec=pow(max(dot(n,normalize(sun+vec3(0.,0.,1.))),0.),65.);
       color+=vec3(0.85,0.91,1.)*spec*water*(1.-cover)*0.28;
-      float rim=pow(1.-n.z,4.);
-      color=mix(color,vec3(0.21,0.48,0.78),rim*0.42*smoothstep(-0.15,0.5,dot(n,sun)));
       float alpha=1.-smoothstep(0.997,1.,sqrt(r2));
       gl_FragColor=vec4(color,alpha);
     }`;
