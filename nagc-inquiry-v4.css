@@ -243,3 +243,9 @@
 .leadership-hero .nagc-motion-toggle[aria-pressed="true"] { color: #c7e8d9; }
 .leadership-hero .nagc-motion-toggle:focus-visible { outline: 2px solid #c8f0e3; outline-offset: 3px; }
 .nagc-impact .impact-diversity .impact-topic { text-align: left; }
+
+/* An explicit opt-in can resume motion after a device-default pause. */
+@media (prefers-reduced-motion: reduce) {
+  .nagc-impact .globe-active .earth-sphere { display: block; visibility: visible; }
+  .nagc-impact .globe-active .earth-fallback { visibility: hidden; }
+}
